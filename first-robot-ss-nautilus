@@ -1,0 +1,15 @@
+from hub import port
+import motor
+import runloop
+
+async def main():
+    # Motor B: 3 rotations forward
+    await motor.run_for_degrees(port.B, 1080, 360)
+
+    # Motor A: 3 rotations forward
+    await motor.run_for_degrees(port.A, 1080, 360)
+
+    # Motor B: 3 rotations backward
+    await motor.run_for_degrees(port.B, -1080, 360)
+
+runloop.run(main())
